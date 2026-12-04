@@ -1,0 +1,42 @@
+{
+  "name": "solaredge-control",
+  "version": "0.3.1",
+  "description": "Unofficial SolarEdge monitoring-portal device control client + Home Assistant add-on. Cognito-based auth (post 2026-11 retirement of /solaredge-apigw/api/login).",
+  "type": "module",
+  "main": "src/solaredge.js",
+  "exports": {
+    ".": "./src/solaredge.js",
+    "./server": "./src/server.js",
+    "./cognito-srp": "./src/cognito-srp.js"
+  },
+  "scripts": {
+    "start": "node --env-file=.env index.js",
+    "serve": "node --env-file=.env src/server.js",
+    "login-test": "node --env-file=.env examples/login-test.js",
+    "probe-login": "node --env-file=.env examples/probe-login.js",
+    "inspect-devices": "node --env-file=.env examples/inspect-devices.js",
+    "set-state": "node --env-file=.env examples/set-activation-state.js",
+    "syntax-check": "node --check src/util.js && node --check src/cognito-srp.js && node --check src/solaredge.js && node --check src/server.js && node --check index.js && node --check examples/login-test.js && node --check examples/inspect-devices.js && node --check examples/set-activation-state.js && node --check examples/probe-login.js",
+    "test": "node tests/parse-bool.test.mjs && bash tests/options-parse.test.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "license": "MIT",
+  "author": "karuzo17",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dionys28/home-assistant-solaredge-device-control.git",
+    "directory": "solaredge-control"
+  },
+  "keywords": [
+    "solaredge",
+    "home-assistant",
+    "home-automation",
+    "cognito",
+    "activation-state",
+    "boiler",
+    "se-reg"
+  ]
+}

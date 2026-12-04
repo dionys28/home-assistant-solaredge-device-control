@@ -1,0 +1,36 @@
+---
+name: "SolarEdge Device Control"
+version: "0.3.1"
+slug: "solaredge_control"
+description: "Unofficial SolarEdge monitoring-portal device control via AWS-Cognito login + /services/auth/token. Read-only by default (safe_mode)."
+url: "https://github.com/dionys28/home-assistant-solaredge-device-control"
+arch:
+  - amd64
+  - aarch64
+  - armv7
+startup: services
+boot: auto
+init: false
+host_network: false
+options:
+  solaredge_username: ""
+  solaredge_password: ""
+  solaredge_site_id: ""
+  solaredge_device_id: ""
+  api_token: ""
+  port: 8787
+  safe_mode: true
+  log_level: "info"
+schema:
+  solaredge_username: str
+  solaredge_password: password
+  solaredge_site_id: str
+  solaredge_device_id: str?
+  api_token: password
+  port: port
+  safe_mode: bool
+  log_level: list(info|debug)
+ports:
+  "8787/tcp": 8787
+ports_description:
+  "8787/tcp": "HTTP control API (exposed to HA core via add-on network)"
